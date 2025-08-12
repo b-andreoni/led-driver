@@ -28,9 +28,9 @@
  * 
  */
 typedef struct {
-    uint8_t r;
-    uint8_t g;
-    uint8_t b;
+    uint8_t red;
+    uint8_t green;
+    uint8_t blue;
 } rgb_color_t;
 
 /** * @brief Initialize the LED on the specified GPIO channel.
@@ -64,18 +64,18 @@ esp_err_t set_color(rgb_color_t color);
  */
 esp_err_t set_state(bool state);
 
-/** * @brief Get the current state of the RGB LED.
- * 
- * @param state Pointer to a boolean where the state will be stored.
- * @return esp_err_t ESP_OK on success, error code otherwise.
- */
-esp_err_t get_state(bool *state);
+// /** * @brief Get the current state of the RGB LED.
+//  * 
+//  * @param state Pointer to a boolean where the state will be stored.
+//  * @return esp_err_t ESP_OK on success, error code otherwise.
+//  */
+// esp_err_t get_state(bool *state);
 
-/** * @brief Get the current color of the RGB LED.
- * 
- * @param color Pointer to an rgb_color_t structure where the color will be stored.
- * @return esp_err_t ESP_OK on success, error code otherwise.
- */
-esp_err_t get_color(rgb_color_t *color);
+// /** * @brief Get the current color of the RGB LED.
+//  * 
+//  * @param color Pointer to an rgb_color_t structure where the color will be stored.
+//  * @return esp_err_t ESP_OK on success, error code otherwise.
+//  */
+// esp_err_t get_color(rgb_color_t *color);
 
 #endif // _LED_H_
