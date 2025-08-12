@@ -5,42 +5,69 @@ Objetivos:
 Passo a passo:
 2. Como acender:
    - Descobrir os pinos R, G e B do LED
-   - Descobrir como enviar sinal para um dos LEDs pelo GPIO
+   - Descobrir como enviar sinal PWM para um dos LEDs pelo GPIO
 3. Conectar ao pino
-4. Escrever o código
-5. 
+4. Escrever o código 
 
 */
 
 #include "led.h"
+#include "driver/ledc.h"
+
+#define LEDC_TIMER              LEDC_TIMER_0
+#define LEDC_MODE               LEDC_LOW_SPEED_MODE
+#define LEDC_OUTPUT_IO          (1) // Define the output GPIO
+#define LEDC_CHANNEL            LEDC_CHANNEL_0
+#define LEDC_DUTY_RES           LEDC_TIMER_13_BIT // Set duty resolution to 13 bits
+#define LEDC_DUTY_100           (8192)  // Set duty to 50%. (2 ** 13) * 100% = 8192
+#define LEDC_DUTY_50            (4096)  // Set duty to 50%. (2 ** 13) * 50% = 4096
+#define LEDC_DUTY_0             (0)     // Set duty to 50%. (2 ** 13) * 0% = 0
+#define LEDC_FREQUENCY          (4000)  // Frequency in Hertz. Set frequency at 4 kHz
+
+static void example_ledc_init(void)
+{
+    // Prepare and then apply the LEDC PWM timer configuration
+    ledc_timer_config_t ledc_timer = {
+        .speed_mode       = LEDC_MODE,
+        .duty_resolution  = LEDC_DUTY_RES,
+        .timer_num        = LEDC_TIMER,
+        .freq_hz          = LEDC_FREQUENCY,  // Set output frequency at 4 kHz
+        .clk_cfg          = LEDC_AUTO_CLK
+    };
+    ESP_ERROR_CHECK(ledc_timer_config(&ledc_timer));
+
+    // Prepare and then apply the LEDC PWM channel configuration
+    ledc_channel_config_t ledc_channel = {
+        .speed_mode     = LEDC_MODE,
+        .channel        = LEDC_CHANNEL,
+        .timer_sel      = LEDC_TIMER,
+        .intr_type      = LEDC_INTR_DISABLE,
+        .gpio_num       = LEDC_OUTPUT_IO,
+        .duty           = 0, // Set duty to 0%
+        .hpoint         = 0
+    };
+    ESP_ERROR_CHECK(ledc_channel_config(&ledc_channel));
+}
 
 void app_main(void)
 {
-    gpio_reset_pin(LED_R);
-    gpio_reset_pin(LED_G);
-    gpio_reset_pin(LED_B);
-
-    gpio_set_direction(LED_R, GPIO_MODE_OUTPUT);
-    gpio_set_direction(LED_G, GPIO_MODE_OUTPUT);
-    gpio_set_direction(LED_B, GPIO_MODE_OUTPUT);        // led init
-
+    // Set the LEDC peripheral configuration
+    example_ledc_init();
     while (1) {
-        // Acende o LED vermelho
-        gpio_set_level(LED_R, LED_ON);
-        gpio_set_level(LED_G, LED_OFF);
-        gpio_set_level(LED_B, LED_OFF);
-        vTaskDelay(pdMS_TO_TICKS(1000));                // set color
-
-        // Acende o LED verde
-        gpio_set_level(LED_R, LED_OFF);
-        gpio_set_level(LED_G, LED_ON);
-        gpio_set_level(LED_B, LED_OFF);
-        vTaskDelay(pdMS_TO_TICKS(1000));
-
-        // Acende o LED azul
-        gpio_set_level(LED_R, LED_OFF);
-        gpio_set_level(LED_G, LED_OFF);
-        gpio_set_level(LED_B, LED_ON);
-        vTaskDelay(pdMS_TO_TICKS(1000));
+        // Set duty to 50%
+        ESP_ERROR_CHECK(ledc_set_duty(LEDC_MODE, LEDC_CHANNEL, LEDC_DUTY_50));
+        // Update duty to apply the new value
+        ESP_ERROR_CHECK(ledc_update_duty(LEDC_MODE, LEDC_CHANNEL));
+        vTaskDelay(pdMS_TO_TICKS(1000)); // Wait for 1 second
+        // Set duty to 0%
+        ESP_ERROR_CHECK(ledc_set_duty(LEDC_MODE, LEDC_CHANNEL, LEDC_DUTY_0));
+        // Update duty to apply the new value
+        ESP_ERROR_CHECK(ledc_update_duty(LEDC_MODE, LEDC_CHANNEL));
+        vTaskDelay(pdMS_TO_TICKS(1000)); // Wait for 1 second
+        // Set duty to 100%
+        ESP_ERROR_CHECK(ledc_set_duty(LEDC_MODE, LEDC_CHANNEL, LEDC_DUTY_100));
+        // Update duty to apply the new value
+        ESP_ERROR_CHECK(ledc_update_duty(LEDC_MODE, LEDC_CHANNEL));
+        vTaskDelay(pdMS_TO_TICKS(1000)); // Wait for 1 second
     }
 }
