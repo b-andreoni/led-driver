@@ -37,6 +37,45 @@ typedef struct {
     uint8_t blue;
 } rgb_color_t;
 
+/**
+ * @brief An enumeration of predefined color names for easy use.
+ */
+typedef enum {
+    // --- Basic Colors ---
+    BLACK, // Represents "off"
+    WHITE,
+
+    // --- Cobli Palette Inspired Colors ---
+    COBLI_BLUE,
+    COBLI_NAVY,
+    COBLI_LIGHT_GRAY,
+
+    // --- Primary & Secondary Colors (0 and 255) ---
+    RED,
+    GREEN,
+    BLUE,
+    YELLOW,
+    CYAN,
+    MAGENTA,
+
+    // --- Medium Brightness & Grays (using 127) ---
+    DIM_RED,
+    DIM_GREEN,
+    DIM_BLUE,
+    GRAY, // Also called Medium Gray
+
+    // --- Tertiary & Mixed Colors (mixing 255 and 127) ---
+    ORANGE,
+    LIME,
+    MINT,
+    SKY_BLUE,
+    VIOLET,
+    PINK,
+    GOLD,
+    PURPLE,
+    TEAL
+} named_color_t;
+
 /** * @brief Initialize the RGB LED on the specified GPIO channels.
  * 
  * @param r_gpio GPIO number for the red channel.
@@ -74,5 +113,7 @@ esp_err_t get_state(bool *state);
  * @return esp_err_t ESP_OK on success, error code otherwise.
  */
 esp_err_t get_color(rgb_color_t *color);
+
+rgb_color_t color_name_to_rgb(named_color_t color_name);
 
 #endif // _MLR_LED_H_
