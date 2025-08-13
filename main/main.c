@@ -1,4 +1,5 @@
 #include "led.h"
+#include "mlr_led_rgb.h"
 
 const char *TAG = "main";
 static rgb_color_t current_color = {0, 0, 0};

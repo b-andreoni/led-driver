@@ -20,9 +20,9 @@
 #define LED_R_CH                LEDC_CHANNEL_0
 #define LED_G_CH                LEDC_CHANNEL_1
 #define LED_B_CH                LEDC_CHANNEL_2
-#define R_GPIO   GPIO_NUM_1
-#define G_GPIO   GPIO_NUM_2
-#define B_GPIO   GPIO_NUM_4
+#define R_GPIO                  GPIO_NUM_1
+#define G_GPIO                  GPIO_NUM_2
+#define B_GPIO                  GPIO_NUM_4
 
 #define LED_ON  0
 #define LED_OFF 1
@@ -36,45 +36,6 @@ typedef struct {
     uint8_t green;
     uint8_t blue;
 } rgb_color_t;
-
-/**
- * @brief An enumeration of predefined color names for easy use.
- */
-typedef enum {
-    // --- Basic Colors ---
-    BLACK, // Represents "off"
-    WHITE,
-
-    // --- Cobli Palette Inspired Colors ---
-    COBLI_BLUE,
-    COBLI_NAVY,
-    COBLI_LIGHT_GRAY,
-
-    // --- Primary & Secondary Colors (0 and 255) ---
-    RED,
-    GREEN,
-    BLUE,
-    YELLOW,
-    CYAN,
-    MAGENTA,
-
-    // --- Medium Brightness & Grays (using 127) ---
-    DIM_RED,
-    DIM_GREEN,
-    DIM_BLUE,
-    GRAY, // Also called Medium Gray
-
-    // --- Tertiary & Mixed Colors (mixing 255 and 127) ---
-    ORANGE,
-    LIME,
-    MINT,
-    SKY_BLUE,
-    VIOLET,
-    PINK,
-    GOLD,
-    PURPLE,
-    TEAL
-} named_color_t;
 
 /** * @brief Initialize the RGB LED on the specified GPIO channels.
  * 
