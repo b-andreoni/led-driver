@@ -1,6 +1,6 @@
 # mlr_led_rgb - Driver de LED RGB para ESP32
 
-Um driver de componente para o framework **ESP-IDF** projetado para controlar um LED RGB. Este driver utiliza o periférico **LEDC (LED Control)** do ESP32 para gerar sinais PWM (Pulse Width Modulation), permitindo uma mistura suave e precisa de cores.
+Um driver de componente para o framework **ESP-IDF** projetado para controlar um LED RGB. Este driver utiliza o periférico **LEDC (LED Control)** do ESP32 para gerar sinais PWM (Pulse Width Modulation).
 
 O design segue o padrão **Singleton** para garantir uma única instância de controle em todo o sistema e foi desenvolvido com foco na conformidade com o padrão de codificação **MISRA C** para maior robustez e segurança.
 
@@ -9,7 +9,7 @@ O design segue o padrão **Singleton** para garantir uma única instância de co
 * **Controle PWM:** Utiliza o periférico LEDC para um controle preciso da intensidade de cada canal de cor.
 * **Controle de Estado:** Permite ligar e desligar o LED independentemente da cor configurada.
 * **Memória de Cor:** É capaz de restaurar a última cor definida ao ser religado.
-* **Cores Pré-definidas:** Inclui macros para cores comuns (ex: `COBLI_BLUE`, `ORANGE`, `LIME`) para facilitar o uso.
+* **Cores Pré-definidas:** Inclui macros para cores comuns (ex: `BLUE`, `ORANGE`, `LIME`) para facilitar o uso.
 * **Design Singleton:** Garante que apenas uma instância do driver seja utilizada em todo o sistema.
 * **Fácil Integração:** Projetado para ser adicionado como um componente em qualquer projeto ESP-IDF.
 
@@ -17,7 +17,7 @@ O design segue o padrão **Singleton** para garantir uma única instância de co
 
 ## Como Usar
 
-A configuração dos pinos GPIO é gerenciada internamente pelo componente, provavelmente através do `menuconfig`. O usuário final só precisa obter a instância do driver e utilizar suas funções.
+A configuração dos pinos GPIO é gerenciada internamente pelo componente. O usuário final só precisa obter a instância do driver e utilizar suas funções.
 
 O exemplo abaixo demonstra como inicializar o driver e alternar entre diferentes cores e estados.
 
