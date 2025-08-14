@@ -22,6 +22,41 @@
 extern "C" {
 #endif
 
+// --- Predefined Color Macros ---
+// Standard Colors
+#define BLACK                (rgb_color_t){.red = 0,   .green = 0,   .blue = 0}
+#define WHITE                (rgb_color_t){.red = 255, .green = 255, .blue = 255}
+
+// Cobli Palette Inspired Colors
+#define COBLI_BLUE           (rgb_color_t){.red = 0,   .green = 81,  .blue = 255}
+#define COBLI_NAVY           (rgb_color_t){.red = 21,  .green = 27,  .blue = 48}
+#define COBLI_LIGHT_GRAY     (rgb_color_t){.red = 242, .green = 242, .blue = 242}
+
+// Primary & Secondary Colors
+#define RED                  (rgb_color_t){.red = 255, .green = 0,   .blue = 0}
+#define GREEN                (rgb_color_t){.red = 0,   .green = 255, .blue = 0}
+#define BLUE                 (rgb_color_t){.red = 0,   .green = 0,   .blue = 255}
+#define YELLOW               (rgb_color_t){.red = 255, .green = 255, .blue = 0}
+#define CYAN                 (rgb_color_t){.red = 0,   .green = 255, .blue = 255}
+#define MAGENTA              (rgb_color_t){.red = 255, .green = 0,   .blue = 255}
+
+// Medium Brightness & Grays
+#define DIM_RED              (rgb_color_t){.red = 127, .green = 0,   .blue = 0}
+#define DIM_GREEN            (rgb_color_t){.red = 0,   .green = 127, .blue = 0}
+#define DIM_BLUE             (rgb_color_t){.red = 0,   .green = 0,   .blue = 127}
+#define GRAY                 (rgb_color_t){.red = 127, .green = 127, .blue = 127}
+#define PURPLE               (rgb_color_t){.red = 127, .green = 0,   .blue = 127}
+#define TEAL                 (rgb_color_t){.red = 0,   .green = 127, .blue = 127}
+
+// Tertiary & Mixed Colors
+#define ORANGE               (rgb_color_t){.red = 255, .green = 127, .blue = 0}
+#define LIME                 (rgb_color_t){.red = 127, .green = 255, .blue = 0}
+#define MINT                 (rgb_color_t){.red = 0,   .green = 255, .blue = 127}
+#define SKY_BLUE             (rgb_color_t){.red = 0,   .green = 127, .blue = 255}
+#define VIOLET               (rgb_color_t){.red = 127, .green = 0,   .blue = 255}
+#define PINK                 (rgb_color_t){.red = 255, .green = 0,   .blue = 127}
+#define GOLD                 (rgb_color_t){.red = 255, .green = 215, .blue = 0}
+
 // --- Public Data Types ---
 
 /**

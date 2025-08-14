@@ -96,7 +96,7 @@ static esp_err_t _mlr_private_led_rgb_init(mlr_led_rgb_t *self)
     }
 
     self->is_initialized = true;
-
+    ESP_LOGI(__FILE__, "[%s] Driver initialized successfully.", __func__);
     return ESP_OK;
 }
 
@@ -104,13 +104,17 @@ static esp_err_t _mlr_private_led_rgb_set_color(mlr_led_rgb_t *self, const rgb_c
 {
     if (self == NULL)
     {
+        ESP_LOGE(__FILE__, "[%s] set_color called with NULL instance.", __func__);
         return ESP_ERR_INVALID_ARG;
     }
 
     if (!self->is_initialized)
     {
+        ESP_LOGW(__FILE__, "[%s] set_color called before init.", __func__);
         return ESP_ERR_INVALID_STATE;
     }
+    
+    ESP_LOGD(__FILE__, "[%s] Setting color to R:%u, G:%u, B:%u", __func__, color.red, color.green, color.blue);
 
     esp_err_t ret;
     const uint32_t duty_r = (uint32_t)LEDC_MAX_DUTY - color.red;
